@@ -1,0 +1,93 @@
+private static void celebrationDive(int score) throws InterruptedException {
+    int speed;
+    if (score >= 10) speed = 100;
+    else if (score < 5) speed = 40;
+    else speed = score * 10;
+
+    int armTimeMs = 1000;
+
+    blinkRandomGameColours();
+
+    API.move(speed / 2, speed, armTimeMs);
+    API.stopMove();
+    Thread.sleep(300);
+
+    API.move(speed, -speed, 400);
+    API.stopMove();
+    Thread.sleep(300);
+
+    API.move(speed, speed / 2, armTimeMs);
+    API.stopMove();
+
+    blinkRandomGameColours();
+}
+
+
+
+
+
+
+
+
+private static void failureDance() throws InterruptedException {
+    for (int i = 0; i < 3; i++) {
+        API.setUnderlights(255, 0, 0);
+        API.showUnderlights();
+
+        API.move(60, -60, 200);
+        API.move(-60, 60, 200);
+
+        Thread.sleep(150);
+    }
+    API.stopMove();
+    API.setUnderlights(0, 0, 0);
+    API.showUnderlights();
+}
+
+
+
+
+
+
+
+
+
+
+
+private static void blinkRandomGameColours() throws InterruptedException {
+    int[][] colours = {
+        {255, 0, 0},
+        {0, 255, 0},
+        {0, 0, 255},
+        {255, 255, 0}
+    };
+
+    java.util.List<int[]> list = java.util.Arrays.asList(colours);
+    java.util.Collections.shuffle(list);
+
+    for (int[] c : list) {
+        API.setUnderlights(c[0], c[1], c[2]);
+        API.showUnderlights();
+        Thread.sleep(250);
+    }
+
+    API.setUnderlights(0, 0, 0);
+    API.showUnderlights();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+if (score >= 5) {
+    celebrationDive(score);
+} else {
+    failureDance();
+}
